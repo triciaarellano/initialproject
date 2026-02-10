@@ -11,40 +11,18 @@ class StatelessContainer extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFFFFC3E1),
-            Color(0xFFFFE5F0),
-            Color(0xFFFFF0F5),
-          ],
+          colors: [Color(0xFFFFC3E1), Color(0xFFFFE5F0), Color(0xFFFFF0F5)],
         ),
       ),
       child: Stack(
         children: [
           // Decorative elements
-          Positioned(
-            top: 50,
-            left: 30,
-            child: DecorationStar(),
-          ),
-          Positioned(
-            top: 100,
-            right: 40,
-            child: DecorationStar(),
-          ),
-          Positioned(
-            bottom: 150,
-            left: 80,
-            child: DecorationHeart(),
-          ),
-          Positioned(
-            bottom: 100,
-            right: 80,
-            child: DecorationHeart(),
-          ),
+          Positioned(top: 50, left: 30, child: DecorationStar()),
+          Positioned(top: 100, right: 40, child: DecorationStar()),
+          Positioned(bottom: 150, left: 80, child: DecorationHeart()),
+          Positioned(bottom: 100, right: 80, child: DecorationHeart()),
           // Profile card
-          Center(
-            child: ProfileCard(),
-          ),
+          Center(child: ProfileCard()),
         ],
       ),
     );
@@ -61,7 +39,7 @@ class DecorationStar extends StatelessWidget {
       '✨',
       style: TextStyle(
         fontSize: 24,
-        color: Colors.pinkAccent.withOpacity(0.6),
+        color: Colors.pinkAccent.withValues(alpha: 0.6),
       ),
     );
   }
@@ -75,10 +53,7 @@ class DecorationHeart extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       '💖',
-      style: TextStyle(
-        fontSize: 20,
-        color: Colors.pink.withOpacity(0.5),
-      ),
+      style: TextStyle(fontSize: 20, color: Colors.pink.withValues(alpha: 0.5)),
     );
   }
 }
@@ -97,7 +72,7 @@ class ProfileCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(25),
         boxShadow: [
           BoxShadow(
-            color: Colors.pink.withOpacity(0.2),
+            color: Colors.pink.withValues(alpha: 0.2),
             blurRadius: 30,
             offset: Offset(0, 10),
           ),
@@ -118,15 +93,9 @@ class ProfileCard extends StatelessWidget {
           SizedBox(height: 20),
           BiographySection(),
           SizedBox(height: 20),
-          ContactInfo(
-            icon: Icons.email,
-            text: 'luna@example.com',
-          ),
+          ContactInfo(icon: Icons.email, text: 'luna@example.com'),
           SizedBox(height: 12),
-          ContactInfo(
-            icon: Icons.phone,
-            text: '+1 (234) 567-890',
-          ),
+          ContactInfo(icon: Icons.phone, text: '+1 (234) 567-890'),
           SizedBox(height: 25),
           SocialButtons(),
           SizedBox(height: 20),
@@ -148,20 +117,10 @@ class ProfileAvatar extends StatelessWidget {
       height: 120,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(
-          color: Color(0xFFD8A5D8),
-          width: 4,
-        ),
+        border: Border.all(color: Color(0xFFD8A5D8), width: 4),
         color: Color(0xFFFFF0F5),
       ),
-      child: Center(
-        child: Text(
-          '🐱',
-          style: TextStyle(
-            fontSize: 60,
-          ),
-        ),
-      ),
+      child: Center(child: Text('🐱', style: TextStyle(fontSize: 60))),
     );
   }
 }
@@ -188,7 +147,7 @@ class ProfileName extends StatelessWidget {
 // Profile subtitle widget
 class ProfileSubtitle extends StatelessWidget {
   final String text;
-  
+
   const ProfileSubtitle({super.key, required this.text});
 
   @override
@@ -211,12 +170,7 @@ class HeartDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      '💗',
-      style: TextStyle(
-        fontSize: 24,
-      ),
-    );
+    return Text('💗', style: TextStyle(fontSize: 24));
   }
 }
 
@@ -250,7 +204,7 @@ class BiographySection extends StatelessWidget {
 class ContactInfo extends StatelessWidget {
   final IconData icon;
   final String text;
-  
+
   const ContactInfo({super.key, required this.icon, required this.text});
 
   @override
@@ -264,11 +218,7 @@ class ContactInfo extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            icon,
-            color: Color(0xFFE08E99),
-            size: 20,
-          ),
+          Icon(icon, color: Color(0xFFE08E99), size: 20),
           SizedBox(width: 12),
           Text(
             text,
@@ -314,7 +264,7 @@ class SocialButton extends StatelessWidget {
   final String label;
   final Color color;
   final IconData icon;
-  
+
   const SocialButton({
     super.key,
     required this.label,
@@ -331,7 +281,7 @@ class SocialButton extends StatelessWidget {
         borderRadius: BorderRadius.circular(25),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.4),
+            color: color.withValues(alpha: 0.4),
             blurRadius: 8,
             offset: Offset(0, 4),
           ),
@@ -339,11 +289,7 @@ class SocialButton extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            icon,
-            color: Colors.white,
-            size: 18,
-          ),
+          Icon(icon, color: Colors.white, size: 18),
           SizedBox(width: 8),
           Text(
             label,
