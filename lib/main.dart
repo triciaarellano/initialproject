@@ -4,9 +4,14 @@ import 'package:initialproject/statelessClasses.dart';
 void main() {
   runApp(
     MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Profile Card - Flutter Machine Problem',
+      theme: ThemeData(
+        useMaterial3: true,
+        fontFamily: 'Roboto',
+      ),
       home: Scaffold(
-        backgroundColor: const Color.fromARGB(255, 255, 217, 81),
-        body: StatelessGradient(),
+        body: StatelessContainer(),
       ),
     ),
   );
